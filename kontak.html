@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kontak - JamalShop</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container">
+      <div class="logo">JamalShop</div>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="produk.html">Produk</a></li>
+          <li><a href="tentang.html">Tentang</a></li>
+          <li><a href="kontak.html" class="active">Kontak</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-content">
+      <h1>Hubungi Kami</h1>
+      <p>Kami siap membantu Anda kapan saja</p>
+    </div>
+  </section>
+
+  <section class="form-section">
+    <div class="container">
+      <form class="order-form" id="contactForm">
+        <label>Nama</label>
+        <input type="text" id="namaKontak" placeholder="Nama lengkap" required>
+
+        <label>Email</label>
+        <input type="email" id="emailKontak" placeholder="email@domain.com" required>
+
+        <label>Pesan</label>
+        <textarea id="pesanKontak" rows="4" placeholder="Tulis pesan Anda..." required></textarea>
+
+        <button type="submit" class="btn-order">Kirim Pesan</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Notif -->
+  <div id="notifBubble" class="notif-bubble">Pesan Anda berhasil dikirim!</div>
+
+  <script>
+    const contactForm = document.getElementById('contactForm');
+    const notif = document.getElementById('notifBubble');
+
+    contactForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const nama = document.getElementById('namaKontak').value.trim();
+      const email = document.getElementById('emailKontak').value.trim();
+      const pesan = document.getElementById('pesanKontak').value.trim();
+
+      if (!nama || !email.includes('@') || !pesan) {
+        alert('Mohon isi semua data dengan benar.');
+        return;
+      }
+
+      // Tampilkan notif
+      notif.classList.add('show');
+
+      // Reset form
+      contactForm.reset();
+
+      // Sembunyikan notif setelah 3 detik
+      setTimeout(() => {
+        notif.classList.remove('show');
+      }, 3000);
+    });
+  </script>
+</body>
+</html>

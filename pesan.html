@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pesan Produk - JamalShop</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container">
+      <div class="logo">JamalShop</div>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="produk.html">Produk</a></li>
+          <li><a href="tentang.html">Tentang</a></li>
+          <li><a href="kontak.html">Kontak</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-content">
+      <h1>Form Pemesanan</h1>
+      <p>Isi data di bawah ini untuk memesan produk</p>
+    </div>
+  </section>
+
+  <!-- Form -->
+  <section class="form-section">
+    <div class="container">
+      <form class="order-form" id="orderForm">
+        <label>Nama Lengkap</label>
+        <input type="text" id="nama" placeholder="Masukkan nama Anda" required>
+
+        <label>Email</label>
+        <input type="email" id="email" placeholder="Contoh: email@domain.com" required>
+
+        <label>Alamat Pengiriman</label>
+        <textarea rows="4" id="alamat" placeholder="Alamat lengkap..." required></textarea>
+
+        <label>Pilih Produk</label>
+        <select id="produk" required>
+          <option value="">-- Pilih Produk --</option>
+          <option>Nike Air Max Ala Bapak Vincent</option>
+          <option>Asics Haven Ala Mindar</option>
+          <option>Adidas Samba Ala Mamat</option>
+        </select>
+
+        <button type="submit" class="btn-order">Kirim Pesanan</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Notif Bubble -->
+  <div id="notifBubble" class="notif-bubble">Terimakasih sudah memesan!</div>
+
+  <!-- Script -->
+  <script>
+    const form = document.getElementById('orderForm');
+    const notif = document.getElementById('notifBubble');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const nama = document.getElementById('nama').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const alamat = document.getElementById('alamat').value.trim();
+      const produk = document.getElementById('produk').value;
+
+      if (!nama) {
+        alert('Nama lengkap wajib diisi.');
+        return;
+      }
+
+      if (!email.includes('@')) {
+        alert('Email tidak valid. Pastikan mengandung "@"');
+        return;
+      }
+
+      if (!alamat || !produk) {
+        alert('Harap lengkapi semua data.');
+        return;
+      }
+
+      // Show notif
+      notif.classList.add('show');
+
+      // Reset form
+      form.reset();
+
+      // Hide notif after 3 seconds
+      setTimeout(() => {
+        notif.classList.remove('show');
+      }, 3000);
+    });
+  </script>
+</body>
+</html>
